@@ -1,0 +1,6 @@
+# Media and playback
+mpv
+celluloid
+ffmpegthumbnailer
+imv
+cava

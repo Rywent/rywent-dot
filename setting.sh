@@ -67,3 +67,22 @@ RAM_THRESHOLD_MB=300
 # Apps to close gracefully (then force-kill) before ending the WM session
 # Example: EXIT_APP_LIST_USER=("discord" "firefox" "code")
 EXIT_APP_LIST_USER=()
+
+# ====== Hardware profile ======
+# Profiles keep laptop-only and desktop-only choices out of the shared config.
+PROFILE_STATE_FILE="$HOME/.local/state/rywent_theme/profile"
+RYWENT_PROFILE="${RYWENT_PROFILE:-}"
+if [[ -z "$RYWENT_PROFILE" && -f "$PROFILE_STATE_FILE" ]]; then
+    RYWENT_PROFILE="$(<"$PROFILE_STATE_FILE")"
+fi
+
+case "$RYWENT_PROFILE" in
+    laptop|desktop) ;;
+    *) RYWENT_PROFILE="laptop" ;;
+esac
+
+RYWENT_PROFILE_DIR="$HOME/rywent-dot/profiles/$RYWENT_PROFILE"
+if [[ -f "$RYWENT_PROFILE_DIR/settings.sh" ]]; then
+    # Profile values intentionally load last so they can override common defaults.
+    source "$RYWENT_PROFILE_DIR/settings.sh"
+fi

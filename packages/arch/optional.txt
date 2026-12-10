@@ -1,0 +1,8 @@
+# Optional personal applications
+btop
+fastfetch
+ncdu
+code
+discord
+localsend
+gparted

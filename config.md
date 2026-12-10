@@ -105,6 +105,7 @@
 | Super+Q | закрыть окно |
 | Super+E | Thunar |
 | Super+D | Rofi launcher |
+| Super+R | Rywent Control Center |
 | Super+N | SwayNC control center |
 | Super+K | lock screen |
 | Super+V | clipboard menu |
@@ -112,8 +113,7 @@
 | Super+Y | выбор wallpaper |
 | Super+Shift+Y | выбор video wallpaper |
 | Super+T | Cava manager |
-| Super+P | screenshot region |
-| Super+Shift+P | screenshot full screen |
+| Super+S | Flameshot screenshot |
 | Super+Shift+W | следующий профиль Waybar |
 | Super+W | показать/скрыть Dockbar |
 | Super+1..0 | workspace 1..10 |
@@ -131,6 +131,10 @@
 
     hl.unbind("SUPER + D")
     hl.bind("SUPER + D", hl.dsp.exec_cmd("rofi -show drun"))
+
+Super+R открывает Rywent Control Center с разделами General, Theme и Settings.
+В Settings можно переключить hardware profile, синхронизировать время,
+настроить Dockbar, открыть папку конфигурации и системные приложения.
 
 ## Rofi
 
@@ -188,6 +192,48 @@ config/waybar/my-profile/, измени config и style.css, затем доба
 
 Control center использует overlay layer и верхний отступ 0, поэтому он
 перекрывает Waybar.
+
+## Hardware profiles
+
+Профили находятся в profiles/:
+
+- profiles/laptop/ — батарея, touchpad, power management и laptop-specific rules;
+- profiles/desktop/ — профиль для стационарного компьютера без предположений о батарее.
+
+Текущий профиль хранится в ~/.local/state/rywent_theme/profile и меняется из
+Rywent Control Center или командой:
+
+    ~/.local/bin/rywent-profile.sh --select
+
+Общие настройки остаются в config/, а аппаратные overrides добавляются только
+в соответствующий профиль.
+
+## Package groups
+
+Списки пакетов Arch Linux разделены по назначению:
+
+    packages/arch/base.txt
+    packages/arch/laptop.txt
+    packages/arch/desktop.txt
+    packages/arch/media.txt
+    packages/arch/optional.txt
+
+Установщик пакетов ничего не запускает автоматически вместе с dotfiles:
+
+    ./apps/install-arch.sh base laptop media
+    ./apps/install-arch.sh all
+
+Перед запуском проверь список. Скрипт использует только pacman; AUR-пакеты
+будут добавлены отдельным, осознанным шагом.
+
+## System time
+
+Время Waybar берётся из системных часов. Для включения синхронизации NTP:
+
+    sudo timedatectl set-ntp true
+    timedatectl status
+
+То же действие доступно в Settings через Sync System Time.
 
 ## Обои, accent и темы
 

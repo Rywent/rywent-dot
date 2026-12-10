@@ -51,3 +51,8 @@ Generated theme state lives outside the repository in
 
 The repository intentionally does not contain browser profiles, authentication
 data, compositor runtime state or other machine-specific secrets.
+
+Hardware-specific settings live in `profiles/laptop` and `profiles/desktop`.
+Arch package groups live in `packages/arch`; they are installed separately via
+`apps/install-arch.sh` so cloning the repository never installs packages
+without an explicit command.

@@ -8,7 +8,7 @@
 WAYBAR_DIR="$HOME/.config/waybar"
 USER_WAYBAR_DIR="$HOME/rywent-dot/config/waybar"
 STATE_FILE="$HOME/.local/state/rywent_theme/waybar_current_mode"
-CURRENT_STATE="top"
+CURRENT_STATE="${RYWENT_WAYBAR_MODE_DEFAULT:-top}"
 WAYBAR_MODES_DEAULT=("top" "neon" "island" "coredge" "full" "minimal" "left")
 
 # WAYBAR_MODES_DEAULT + WAYBAR_MODE_USER
@@ -34,7 +34,7 @@ if [[ -f "$STATE_FILE" ]]; then
     CURRENT_STATE=$(cat "$STATE_FILE")
 else
     mkdir -p "$(dirname "$STATE_FILE")"
-    echo "top" > "$STATE_FILE"
+    echo "$CURRENT_STATE" > "$STATE_FILE"
 fi
 
 # Link selected mode files to main config directory

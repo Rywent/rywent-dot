@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 
-# This script is used to show the Rywent Menu.
-# It is split into the general, theme, and settings modes below.
+# Rywent Control Center: general actions, appearance, and system settings.
 
 rofi -show " General" \
-  -p "Rywent Menu - Search" \
+  -p "Rywent Control Center" \
   -i \
-  -modes " General:~/.local/bin/rywent-menu-general.sh, Theme:~/.local/bin/rywent-menu-theme.sh, Setting:~/.local/bin/rywent-menu-settings.sh"
+  -modes " General:~/.local/bin/rywent-menu-general.sh, Theme:~/.local/bin/rywent-menu-theme.sh, Settings:~/.local/bin/rywent-menu-settings.sh"

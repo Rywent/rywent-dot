@@ -15,13 +15,17 @@ if [[ $# -eq 0 ]]; then
     DOCK_ICON_SIZE_TEXT="$DOCK_ICON_SIZE"
     DOCK_ICON_SIZE_TEXT+="px"
 
+    PROFILE=$(cat "$HOME/.local/state/rywent_theme/profile" 2>/dev/null || echo "laptop")
+
     cat <<EOF
   Help
 󱂩  Dockbar Auto-hide Toggle ($DOCK_TEXT)
 󱂩  Dockbar Exclusive Toggle ($DOCK_EXCLUSIVE_TEXT)
 󱂩  Dockbar Icon Size Change ($DOCK_ICON_SIZE_TEXT)
+󰌢  Hardware Profile ($PROFILE)
+󰔛  Sync System Time
 󱁤  Settings Folder
-󱁤  Rywent Menu General Tab
+󱁤  Edit General Menu
 󰖩  Wifi
 󰂯  Bluetooth
 󰋊  Disk Manager
@@ -37,8 +41,10 @@ case "$chosen" in
     *"Dockbar Auto-hide Toggle"*) spawn $HOME/.local/bin/dockbar_manager.sh --auto-hide ;;
     *"Dockbar Exclusive Toggle"*) spawn $HOME/.local/bin/dockbar_manager.sh --exclusive ;;
     *"Dockbar Icon Size Change"*) spawn $HOME/.local/bin/dockbar_manager.sh --icon-size ;;
+    *"Hardware Profile"*) spawn $HOME/.local/bin/rywent-profile.sh --select ;;
+    *"Sync System Time"*) spawn $HOME/.local/bin/time_sync.sh ;;
     *"Settings Folder"*) spawn xdg-open "$HOME/rywent-dot" ;;
-    *"Rywent Menu General Tab"*) spawn code $HOME/rywent-dot/general-menu.sh ;;
+    *"Edit General Menu"*) spawn code $HOME/rywent-dot/general-menu.sh ;;
     *"Wifi"*) spawn nm-connection-editor ;;
     *"Bluetooth"*) spawn blueman-manager ;;
     *"Disk Manager"*) spawn gparted ;;

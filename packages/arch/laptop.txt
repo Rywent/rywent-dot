@@ -1,0 +1,5 @@
+# Laptop-only utilities
+power-profiles-daemon
+upower
+wlr-randr
+lm_sensors

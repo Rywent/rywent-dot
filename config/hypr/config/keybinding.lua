@@ -18,6 +18,9 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun"))
 -- Screenshots via Flameshot on SUPER + S
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("flameshot gui"))
 
+-- Rywent Control Center
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("$HOME/.local/bin/rywent-menu.sh"))
+
 -- Utility keybindings
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("xdg-open https:"))
 hl.bind(mainMod .. " + SLASH", hl.dsp.exec_cmd("rofi -modi emoji -show emoji"))
@@ -42,8 +45,6 @@ hl.bind(mainMod .. " + TAB",   hl.dsp.exec_cmd("$HOME/rywent-dot/general-menu.sh
 hl.bind(mainMod .. " + Y",     hl.dsp.exec_cmd("$HOME/.local/bin/wallpaper_select.sh"))
 hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.exec_cmd("$HOME/.local/bin/wallpaper_video_select.sh"))
 hl.bind(mainMod .. " + T",     hl.dsp.exec_cmd("$HOME/.local/bin/cava_manager.sh"))
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("$HOME/.local/bin/screenshot.sh"))
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("$HOME/.local/bin/screenshot.sh --fullscreen"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("$HOME/.local/bin/waybar_manager.sh --cycle"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("$HOME/.local/bin/dockbar_manager.sh --toggle"))
 

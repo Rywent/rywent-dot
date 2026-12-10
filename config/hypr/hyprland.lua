@@ -23,3 +23,13 @@ local ok, custom = pcall(dofile, custom_dir .. "wm/hyprland-custom.lua")
 if not ok then
     hl.dispatch(hl.dsp.exec_cmd("notify-send 'Hyprland' 'Load custom config failed' -t 5000"))
 end
+
+-- Load the selected hardware profile after the shared custom layer.
+local profile = "laptop"
+local profile_state = io.open(os.getenv("HOME") .. "/.local/state/rywent_theme/profile", "r")
+if profile_state then
+    local selected = profile_state:read("*l")
+    profile_state:close()
+    if selected == "desktop" then profile = selected end
+end
+pcall(dofile, custom_dir .. "profiles/" .. profile .. "/hyprland-custom.lua")

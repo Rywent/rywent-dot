@@ -1,0 +1,2 @@
+-- Desktop-specific Hyprland overrides.
+-- Add monitor or GPU rules here when the desktop profile needs them.
