@@ -14,6 +14,23 @@ cd ~/rywent-dot
 ./install.sh
 ```
 
+For a fresh clone from GitHub:
+
+```bash
+git clone https://github.com/rywent/rywent-dot.git
+cd rywent-dot
+./install.sh
+```
+
+To update an existing checkout and reinstall its links:
+
+```bash
+./install.sh --update
+```
+
+The installer keeps the stable path `~/rywent-dot` pointing to the checkout,
+so the configuration also works when the repository was cloned somewhere else.
+
 After installation, reload the session or run:
 
 ```bash

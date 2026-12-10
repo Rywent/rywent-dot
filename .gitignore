@@ -20,3 +20,6 @@ cookies
 
 # Personal backups created while experimenting with the config
 backups/
+
+# Fish creates this per-user file and it may contain absolute home paths
+config/fish/fish_variables
