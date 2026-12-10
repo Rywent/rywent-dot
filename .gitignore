@@ -1,0 +1,22 @@
+# Editor and local machine files
+*.swp
+*.swo
+*~
+.DS_Store
+.direnv/
+
+# Runtime and generated state
+state/
+cache/
+log/
+*.log
+
+# Local secrets and application databases
+*.db
+*.sqlite
+*.sqlite3
+cookie
+cookies
+
+# Personal backups created while experimenting with the config
+backups/

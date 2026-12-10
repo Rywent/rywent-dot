@@ -1,0 +1,46 @@
+{
+    /* Add your pin apps here (warning: more pin apps, more delay toggle dockbar) */
+    "group/pin": {
+        "orientation": "horizontal",
+        "modules": [
+            "image#menu",
+            "image#kitty",
+            "image#firefox",
+            "image#cisco",
+            "image#wireshark"
+        ]
+    },
+
+    /* Example of how to add a pin apps module */
+    "image#menu": {
+        "exec": "$HOME/.local/bin/dockbar_geticon.sh menu",
+        "size": 40,
+        "interval": "once",
+        "on-click": "$HOME/.local/bin/rywent-menu.sh"
+    },
+
+    "image#kitty": {
+        "exec": "$HOME/.local/bin/dockbar_geticon.sh kitty",
+        "size": 40,
+        "interval": "once",
+        "on-click": "kitty"
+    },
+    "image#firefox": {
+        "exec": "$HOME/.local/bin/dockbar_geticon.sh firefox",
+        "size": 40,
+        "interval": "once",
+        "on-click": "firefox"
+    },
+    "image#cisco": {
+        "exec": "$HOME/.local/bin/dockbar_geticon.sh Cisco_Packet_Tracer_9.0.1",
+        "size": 40,
+        "interval": "once",
+        "on-click": "packettracer"
+    },
+    "image#wireshark": {
+        "exec": "$HOME/.local/bin/dockbar_geticon.sh org.wireshark.Wireshark",
+        "size": 40,
+        "interval": "once",
+        "on-click": "wireshark"
+    }
+}

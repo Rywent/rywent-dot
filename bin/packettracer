@@ -1,0 +1,27 @@
+#!/bin/bash
+# === Cisco Packet Tracer 9.0.1 (Wayland + KDE Plasma 6) ===
+# Авторский фикс (2026) — работает стабильно
+
+export QT_QPA_PLATFORM=xcb
+export QT_QUICK_CONTROLS_STYLE=Basic
+export XDG_CURRENT_DESKTOP=GNOME
+export XDG_SESSION_DESKTOP=gnome
+export LD_LIBRARY_PATH="/usr/lib/packettracer:$LD_LIBRARY_PATH"
+export QT_DEVICE_PIXEL_RATIO=1   # иногда помогает с размером окна
+
+# Временная обёртка для xdg-open / kde-open — чтобы браузер не грузил старый Qt
+mkdir -p /tmp/pt_env
+cat > /tmp/pt_env/xdg-open << 'EOT'
+#!/bin/bash
+unset LD_LIBRARY_PATH
+exec /usr/bin/xdg-open "$@"
+EOT
+cat > /tmp/pt_env/kde-open << 'EOT'
+#!/bin/bash
+unset LD_LIBRARY_PATH
+exec /usr/bin/kde-open "$@"
+EOT
+chmod +x /tmp/pt_env/xdg-open /tmp/pt_env/kde-open
+
+# Запускаем с хакнутым PATH
+PATH="/tmp/pt_env:$PATH" exec /usr/lib/packettracer/packettracer.AppImage "$@"
