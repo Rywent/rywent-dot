@@ -1,3 +1,6 @@
+# Keep new interactive shells quiet: no default Fish greeting.
+set -g fish_greeting ""
+
 if status is-interactive
     # Starship custom prompt
     command -v starship &> /dev/null && starship init fish | source
