@@ -148,7 +148,6 @@
 
     "custom/settings": {
         "format": " ",
-        "tooltip-format": "Have a nice day!",
         "tooltip": true
     },
 

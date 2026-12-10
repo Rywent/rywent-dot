@@ -19,10 +19,10 @@
 
 /* ===== MAIN WINDOW ===== */
 window {
-    width:               100%;
-    height:              100%;
+    width:               35%;
+    height:              50%;
     background-color:    @background;
-    border-radius:       0px;
+    border-radius:       4px;
     padding:             20px;
 }
 

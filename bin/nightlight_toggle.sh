@@ -4,7 +4,7 @@
 # hyprsunset (hyprland) or gammastep (other WM)
 
 # Include NIGHT_LIGHT_TEMPERATURE variable from setting.sh
-[ -f "$HOME/rywentcfg/setting.sh" ] && source "$HOME/rywentcfg/setting.sh"
+[ -f "$HOME/rywent-dot/setting.sh" ] && source "$HOME/rywent-dot/setting.sh"
 
 # Fallback temperature if NIGHT_LIGHT_TEMPERATURE is not set
 NIGHT_LIGHT_TEMPERATURE=${NIGHT_LIGHT_TEMPERATURE:-4000}

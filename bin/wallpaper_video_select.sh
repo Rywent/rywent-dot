@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Include WALL_MPV_DIR & ACCENT_COLOR_BASED_ON_WALLPAPER
-[ -f "$HOME/rywentcfg/setting.sh" ] && source "$HOME/rywentcfg/setting.sh"
+[ -f "$HOME/rywent-dot/setting.sh" ] && source "$HOME/rywent-dot/setting.sh"
 
 WALL_MPV_DIR=${WALL_MPV_DIR:-$HOME/Videos/Wallpapers}
 ACCENT_COLOR_BASED_ON_WALLPAPER=${ACCENT_COLOR_BASED_ON_WALLPAPER:-true}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Include WALL_DIR & WALL_INTERVAL & ACCENT_COLOR_BASED_ON_WALLPAPER
-[ -f "$HOME/rywentcfg/setting.sh" ] && source "$HOME/rywentcfg/setting.sh"
+[ -f "$HOME/rywent-dot/setting.sh" ] && source "$HOME/rywent-dot/setting.sh"
 
 # Fallback WALL_DIR and WALL_INTERVAL if not set
 WALL_DIR=${WALL_DIR:-$HOME/Pictures/Wallpapers}

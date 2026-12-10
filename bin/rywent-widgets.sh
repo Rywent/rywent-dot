@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Include Font Size Settings
-[ -f "$HOME/rywentcfg/setting.sh" ] && source "$HOME/rywentcfg/setting.sh"
+[ -f "$HOME/rywent-dot/setting.sh" ] && source "$HOME/rywent-dot/setting.sh"
 
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
         cat <<'EOF'

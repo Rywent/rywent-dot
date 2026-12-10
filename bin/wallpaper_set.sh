@@ -13,7 +13,7 @@ EOF
 fi
 
 # Include AWWW_OPTS
-[ -f "$HOME/rywentcfg/setting.sh" ] && source "$HOME/rywentcfg/setting.sh"
+[ -f "$HOME/rywent-dot/setting.sh" ] && source "$HOME/rywent-dot/setting.sh"
 
 AWWW_OPTS=${AWWW_OPTS:-"--transition-type random --transition-step 90 --transition-fps 60"}
 

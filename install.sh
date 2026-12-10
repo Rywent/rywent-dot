@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-BACKUP_ROOT="${XDG_STATE_HOME:-$HOME/.local/state}/rywentcfg/backups/$(date +%Y%m%d-%H%M%S)"
+BACKUP_ROOT="${XDG_STATE_HOME:-$HOME/.local/state}/rywent-dot/backups/$(date +%Y%m%d-%H%M%S)"
 
 backup_target() {
     local target="$1"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Main configuration settings for rywentcfg scripts
+# Main configuration settings for rywent-dot scripts
 SETTING_VERSION="2.3.1-rc.1"
 
 if [[ "$1" == "--version" || "$1" == "-v" ]]; then
@@ -13,7 +13,7 @@ fi
 NIGHT_LIGHT_TEMPERATURE=4000
 
 # Screenshot directory 
-# Niri uses a built-in capture system (configured in ~/rywentcfg/wm/niri-custom.kdl)
+# Niri uses a built-in capture system (configured in ~/rywent-dot/wm/niri-custom.kdl)
 SCREENSHOT_DIR="$HOME/Pictures/Screenshots"
 
 
@@ -45,13 +45,13 @@ REC_OPTS="--max-fps 60"
 
 # ====== Waybar Themes ======
 # Custom Waybar themes/modes.
-# Place config files inside ~/rywentcfg/config/waybar/<theme-name>/ containing config & style.css
+# Place config files inside ~/rywent-dot/config/waybar/<theme-name>/ containing config & style.css
 # Example: WAYBAR_MODE_USER=("custom1")
 WAYBAR_MODE_USER=()
 
 
 # ====== Rofi Settings ======
-# Place custom .rasi styles into the ~/rywentcfg/config/rofi directory
+# Place custom .rasi styles into the ~/rywent-dot/config/rofi directory
 
 
 # ====== Idle / Lock Screen Font Settings ======

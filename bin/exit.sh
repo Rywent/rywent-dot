@@ -3,7 +3,7 @@
 # This script is designed to safely exit the current window manager
 
 # Include EXIT_APP_LIST_USER and RAM_THRESHOLD_MB
-[ -f "$HOME/rywentcfg/setting.sh" ] && source "$HOME/rywentcfg/setting.sh"
+[ -f "$HOME/rywent-dot/setting.sh" ] && source "$HOME/rywent-dot/setting.sh"
 
 # Targeted apps for graceful and force kill sequence
 EXIT_APP_LIST_DEFAULT=(

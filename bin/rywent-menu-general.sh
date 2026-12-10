@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-CUSTOM_SCRIPT="$HOME/rywentcfg/general-menu.sh"
+CUSTOM_SCRIPT="$HOME/rywent-dot/general-menu.sh"
 
 # Check if a custom script exists and is executable
 if [[ -f "$CUSTOM_SCRIPT" ]]; then
@@ -40,7 +40,7 @@ fi
 chosen="$*"
 case "$chosen" in
     *"App Menu"*) spawn rofi -show drun ;;
-    *"Help"*) spawn xdg-open "$HOME/rywentcfg/README.md" ;;
+    *"Help"*) spawn xdg-open "$HOME/rywent-dot/README.md" ;;
     *"Code Editor"*) spawn code ;;
     *"Browser"*) spawn xdg-open https: ;;
     *"Screen Record"*) spawn $HOME/.local/bin/record.sh ;;

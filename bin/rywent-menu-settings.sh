@@ -33,12 +33,12 @@ fi
 
 chosen="$*"
 case "$chosen" in
-    *"Help"*) spawn xdg-open "$HOME/rywentcfg/README.md" ;;
+    *"Help"*) spawn xdg-open "$HOME/rywent-dot/README.md" ;;
     *"Dockbar Auto-hide Toggle"*) spawn $HOME/.local/bin/dockbar_manager.sh --auto-hide ;;
     *"Dockbar Exclusive Toggle"*) spawn $HOME/.local/bin/dockbar_manager.sh --exclusive ;;
     *"Dockbar Icon Size Change"*) spawn $HOME/.local/bin/dockbar_manager.sh --icon-size ;;
-    *"Settings Folder"*) spawn xdg-open "$HOME/rywentcfg" ;;
-    *"Rywent Menu General Tab"*) spawn code $HOME/rywentcfg/general-menu.sh ;;
+    *"Settings Folder"*) spawn xdg-open "$HOME/rywent-dot" ;;
+    *"Rywent Menu General Tab"*) spawn code $HOME/rywent-dot/general-menu.sh ;;
     *"Wifi"*) spawn nm-connection-editor ;;
     *"Bluetooth"*) spawn blueman-manager ;;
     *"Disk Manager"*) spawn gparted ;;

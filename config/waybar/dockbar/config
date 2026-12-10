@@ -1,5 +1,5 @@
 {
-    "include": [ "$HOME/rywentcfg/config/dockbar_pin_apps"],
+    "include": [ "$HOME/rywent-dot/config/dockbar_pin_apps"],
     "name": "dockbar",
     "layer": "top",
     "position": "bottom",

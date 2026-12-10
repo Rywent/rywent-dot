@@ -10,7 +10,7 @@ The installer creates a timestamped backup of existing managed files before
 linking this repository into `~/.config` and `~/.local/bin`:
 
 ```bash
-cd ~/rywentcfg
+cd ~/rywent-dot
 ./install.sh
 ```
 

@@ -200,7 +200,7 @@
     "custom/setting": {
         "format": "",
         "tooltip-format": "Setting folder",
-        "on-click": "exec xdg-open $HOME/rywentcfg/"
+        "on-click": "exec xdg-open $HOME/rywent-dot/"
     },
 
     "custom/power": {

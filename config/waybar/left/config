@@ -138,7 +138,6 @@
     "custom/logo": {
         "format": "󰮯",
         "on-click": "$HOME/.local/bin/rywent-menu.sh",
-        "tooltip-format": "Have a nice day!",
         "tooltip": true
     },
 

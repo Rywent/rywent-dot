@@ -3,10 +3,10 @@
 # Manage Waybar modes via symlinks, Rofi selection, and mode cycling.
 
 # Include WAYBAR_MODE_USER
-[ -f "$HOME/rywentcfg/setting.sh" ] && source "$HOME/rywentcfg/setting.sh"
+[ -f "$HOME/rywent-dot/setting.sh" ] && source "$HOME/rywent-dot/setting.sh"
 
 WAYBAR_DIR="$HOME/.config/waybar"
-USER_WAYBAR_DIR="$HOME/rywentcfg/config/waybar"
+USER_WAYBAR_DIR="$HOME/rywent-dot/config/waybar"
 STATE_FILE="$HOME/.local/state/rywent_theme/waybar_current_mode"
 CURRENT_STATE="top"
 WAYBAR_MODES_DEAULT=("top" "neon" "island" "coredge" "full" "minimal" "left")
