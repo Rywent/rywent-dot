@@ -164,8 +164,7 @@ These are checkout-relative paths. When adding an entry, give it both a
 visible label and a matching action in the script's `case` block. The menu
 reads the scripts the next time it opens.
 
-For more examples and keyboard shortcuts, see the Russian-language
-[configuration reference](config.md).
+See Configuration and Keybindings in the [local documentation](#local-documentation).
 
 ## Layout
 
