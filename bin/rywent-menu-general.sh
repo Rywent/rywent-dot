@@ -30,7 +30,6 @@ if [[ $# -eq 0 ]]; then
   Code Editor
   Browser
   Screen Record
-  Local Send
   File Manager
   Quit
 EOF
@@ -40,11 +39,10 @@ fi
 chosen="$*"
 case "$chosen" in
     *"App Menu"*) spawn rofi -show drun ;;
-    *"Help"*) spawn xdg-open "$HOME/rywent-dot/README.md" ;;
+    *"Help"*) bash "$HOME/rywent-dot/bin/rywent-help.sh" >/dev/null 2>&1 & ;;
     *"Code Editor"*) spawn code ;;
     *"Browser"*) spawn xdg-open https: ;;
     *"Screen Record"*) spawn $HOME/.local/bin/record.sh ;;
-    *"Local Send"*) spawn localsend ;;
     *"File Manager"*) spawn xdg-open "$HOME" ;;
     *"Quit"*) spawn $HOME/.local/bin/shutdown.sh ;;
 esac

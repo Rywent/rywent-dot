@@ -12,7 +12,7 @@ fi
 paths=(
     "$HOME/.config/waybar"
     "$HOME/.config/rofi"
-    "$HOME/.config/swaync"
+    "$HOME/.config/rywent/swaync"
     "$HOME/.config/kitty"
     "$HOME/.config/fastfetch"
     "$HOME/.config/cava"

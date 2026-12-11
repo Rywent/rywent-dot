@@ -1,5 +1,5 @@
-@import url("../../.local/state/rywent_theme/colors.css");
-@import url("../../.local/state/rywent_theme/fonts.css");
+@import url("../../../.local/state/rywent_theme/colors.css");
+@import url("../../../.local/state/rywent_theme/fonts.css");
 
 .notification-row {
     transition: all 300ms ease;
@@ -43,7 +43,7 @@
     background: rgba(0, 0, 0, 0.9);
     border-radius: 12px;
     box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.5);
-    margin: 3px;
+    margin: 0;
     padding: 6px;
     color: @accent_color;
 }
@@ -215,4 +215,284 @@
 .widget-dnd > switch:hover {
     background: rgba(255, 255, 255, 0.293);
     transition: all 400ms ease;
+}
+
+/* ============================================================================== */
+/* ============================ RYWENT DASHBOARD =============================== */
+/* ============================================================================== */
+
+.widget-label {
+    background: rgba(0, 0, 0, 0.22);
+    border-radius: 12px;
+    margin: 4px 6px;
+    padding: 10px 14px;
+}
+
+.widget-label.rywent-tasks {
+    margin-top: 2px;
+    padding-top: 5px;
+}
+
+.widget-buttons-grid#rywent-task-actions flowboxchild > button,
+.widget-buttons-grid#rywent-maintenance flowboxchild > button {
+    min-height: 30px;
+    padding: 5px 10px;
+}
+
+.widget-buttons-grid#rywent-actions {
+    margin-top: 8px;
+}
+
+.widget-buttons-grid#rywent-maintenance {
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+.widget-label.rywent-header {
+    background: transparent;
+    letter-spacing: 0.2px;
+    margin: 4px 8px 8px;
+    min-height: 0;
+    padding: 6px 8px;
+}
+
+.widget-label.rywent-header label {
+    font-size: 19px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.widget-label#rywent-quick-title,
+.widget-label.rywent-session-title,
+.widget-label.rywent-power-title,
+.widget-label#rywent-media-title {
+    background: transparent;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 8px 8px 2px;
+    min-height: 0;
+    padding: 2px 4px;
+}
+
+/* Use the active theme accent in the calendar, like the Waybar tooltip. */
+.widget-calendar calendar {
+    background: #000000;
+    border: 0;
+    box-shadow: none;
+    border-radius: 12px;
+    margin: 0 12px 2px;
+    padding: 6px 10px 4px;
+}
+
+.widget-calendar calendar header {
+    border: 0;
+    padding: 0 0 3px;
+}
+
+.widget-calendar calendar header label,
+.widget-calendar calendar header button,
+.widget-calendar calendar header image {
+    color: @accent_color;
+}
+
+.widget-calendar calendar header label {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.widget-calendar calendar header button {
+    background: transparent;
+    border-radius: 6px;
+    box-shadow: none;
+    min-height: 20px;
+    min-width: 20px;
+    padding: 0 2px;
+}
+
+.widget-calendar calendar header button:hover {
+    background: alpha(@accent_color, 0.14);
+}
+
+.widget-calendar calendar grid label {
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: bold;
+    min-height: 30px;
+    min-width: 32px;
+    padding: 0 2px;
+}
+
+.widget-calendar calendar grid label.day-name {
+    color: alpha(@accent_color, 0.76);
+    font-size: 16px;
+}
+
+.widget-calendar calendar grid label.day-number,
+.widget-calendar calendar grid label.day-number:selected {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    box-shadow: none;
+    color: alpha(@accent_color, 0.86);
+}
+
+.widget-calendar calendar.rywent-picked-date grid label.day-number:selected:not(.today) {
+    background: alpha(@accent_color, 0.16);
+    border-color: alpha(@accent_color, 0.42);
+}
+
+.widget-calendar calendar grid label.day-number.today,
+.widget-calendar calendar grid label.day-number.today:selected {
+    background: alpha(@accent_color, 0.22);
+    border-color: @accent_color;
+    color: mix(@accent_color, white, 0.26);
+}
+
+.widget-calendar calendar grid label.day-number.other-month {
+    opacity: 0;
+}
+
+.widget-calendar button.rywent-calendar-today {
+    background: alpha(@accent_color, 0.14);
+    border: 1px solid alpha(@accent_color, 0.32);
+    border-radius: 8px;
+    box-shadow: none;
+    margin: 0 12px 2px;
+    min-height: 21px;
+    padding: 2px 12px;
+}
+
+.widget-calendar button.rywent-calendar-today:hover {
+    background: alpha(@accent_color, 0.25);
+}
+
+.widget-calendar button.rywent-calendar-today label {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.widget-buttons-grid#rywent-quick flowboxchild > button,
+.widget-buttons-grid.rywent-quick-idle flowboxchild > button,
+.widget-buttons-grid.rywent-session flowboxchild > button,
+.widget-buttons-grid.rywent-power flowboxchild > button,
+.widget-buttons-grid.rywent-maintenance flowboxchild > button,
+.widget-buttons-grid.rywent-task-actions flowboxchild > button {
+    box-shadow: none;
+    margin: 2px;
+    min-height: 30px;
+    padding: 4px 6px;
+}
+
+.widget-buttons-grid#rywent-quick flowboxchild > button label {
+    font-size: 18px;
+}
+
+.widget-buttons-grid.rywent-session flowboxchild > button label,
+.widget-buttons-grid.rywent-quick-idle flowboxchild > button label,
+.widget-buttons-grid.rywent-power flowboxchild > button label,
+.widget-buttons-grid.rywent-maintenance flowboxchild > button label,
+.widget-buttons-grid.rywent-task-actions flowboxchild > button label {
+    font-size: 12px;
+}
+
+.widget-buttons-grid#rywent-maintenance {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 6px;
+}
+
+.widget-buttons-grid.rywent-task-list flowboxchild {
+    margin: 0 8px;
+    padding: 0;
+}
+
+.widget-buttons-grid.rywent-task-list flowboxchild > button {
+    background: mix(#141414, @accent_color, 0.14);
+    border: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    margin: 1px 0;
+    min-height: 25px;
+    padding: 3px 10px;
+}
+
+.widget-buttons-grid.rywent-task-list flowboxchild > button:hover {
+    background: mix(#141414, @accent_color, 0.24);
+}
+
+.widget-buttons-grid.rywent-task-list flowboxchild > button label {
+    font-size: 14px;
+}
+
+.rywent-task-card {
+    background: mix(#141414, @accent_color, 0.14);
+    border-radius: 6px;
+    margin: 1px 0;
+    padding: 4px 10px;
+}
+
+.rywent-task-card button {
+    background: transparent;
+    box-shadow: none;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 1px 5px;
+    min-height: 22px;
+    min-width: 0;
+}
+
+.rywent-task-card button:hover {
+    background: alpha(@accent_color, 0.15);
+}
+
+.rywent-task-card button.rywent-task-title label {
+    font-size: 14px;
+}
+
+.rywent-task-card button.rywent-task-check {
+    border: 1px solid alpha(@accent_color, 0.72);
+    border-radius: 4px;
+    min-height: 17px;
+    min-width: 17px;
+    margin-top: 2px;
+    padding: 0 1px;
+}
+
+.rywent-task-card button.rywent-task-check label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.rywent-task-card button.rywent-task-check.done {
+    background: @accent_color;
+    border-color: @accent_color;
+}
+
+.rywent-task-card button.rywent-task-check.done label {
+    color: #000000;
+}
+
+.rywent-task-details {
+    margin: 0 0 2px 29px;
+}
+
+.rywent-task-details button label {
+    font-size: 12px;
+}
+
+.rywent-task-details .rywent-task-delete:hover {
+    background: rgba(235, 97, 113, 0.20);
+}
+
+.widget-buttons-grid.rywent-power flowboxchild > button.toggle:checked,
+.widget-buttons-grid.rywent-power flowboxchild > button.active,
+.widget-buttons-grid.rywent-quick-idle flowboxchild > button.toggle:checked,
+.widget-buttons-grid.rywent-quick-idle flowboxchild > button.active {
+    background: alpha(@accent_color, 0.22);
+    border-color: @accent_color;
+}
+
+.widget-buttons-grid.rywent-power flowboxchild > button.toggle:checked label,
+.widget-buttons-grid.rywent-power flowboxchild > button.active label {
+    font-weight: bold;
 }

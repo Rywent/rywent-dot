@@ -3,7 +3,7 @@
 # Main configuration settings for rywent-dot scripts
 SETTING_VERSION="2.3.1-rc.1"
 
-if [[ "$1" == "--version" || "$1" == "-v" ]]; then
+if [[ "${1:-}" == "--version" || "${1:-}" == "-v" ]]; then
     echo "$SETTING_VERSION"
     exit 0
 fi

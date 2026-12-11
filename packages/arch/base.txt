@@ -31,3 +31,7 @@ python
 xdg-desktop-portal
 xdg-desktop-portal-hyprland
 polkit-gnome
+
+# Build the SwayNC calendar task bridge locally.
+gcc
+pkgconf

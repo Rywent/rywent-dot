@@ -19,10 +19,12 @@ if [[ $# -eq 0 ]]; then
 
     cat <<EOF
   Help
+󰒲  Power & Idle
 󱂩  Dockbar Auto-hide Toggle ($DOCK_TEXT)
 󱂩  Dockbar Exclusive Toggle ($DOCK_EXCLUSIVE_TEXT)
 󱂩  Dockbar Icon Size Change ($DOCK_ICON_SIZE_TEXT)
 󰌢  Hardware Profile ($PROFILE)
+󰎆  SwayNC Player
 󰔛  Sync System Time
 󱁤  Settings Folder
 󱁤  Edit General Menu
@@ -37,11 +39,13 @@ fi
 
 chosen="$*"
 case "$chosen" in
-    *"Help"*) spawn xdg-open "$HOME/rywent-dot/README.md" ;;
+    *"Help"*) bash "$HOME/rywent-dot/bin/rywent-help.sh" >/dev/null 2>&1 & ;;
+    *"Power & Idle"*) spawn "$HOME/.local/bin/rywent-menu-power.sh" ;;
     *"Dockbar Auto-hide Toggle"*) spawn $HOME/.local/bin/dockbar_manager.sh --auto-hide ;;
     *"Dockbar Exclusive Toggle"*) spawn $HOME/.local/bin/dockbar_manager.sh --exclusive ;;
     *"Dockbar Icon Size Change"*) spawn $HOME/.local/bin/dockbar_manager.sh --icon-size ;;
     *"Hardware Profile"*) spawn $HOME/.local/bin/rywent-profile.sh --select ;;
+    *"SwayNC Player"*) spawn "$HOME/.local/bin/rywent-player-select.sh" ;;
     *"Sync System Time"*) spawn $HOME/.local/bin/time_sync.sh ;;
     *"Settings Folder"*) spawn xdg-open "$HOME/rywent-dot" ;;
     *"Edit General Menu"*) spawn code $HOME/rywent-dot/general-menu.sh ;;

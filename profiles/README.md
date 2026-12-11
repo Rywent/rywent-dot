@@ -3,13 +3,17 @@
 Profiles keep hardware-specific choices separate from the shared desktop
 configuration.
 
-- `laptop/` — battery, touchpad and laptop power-management defaults;
-- `desktop/` — desktop defaults without battery/touchpad assumptions.
+- `laptop/` shows battery, brightness and available power profiles, and
+  enables the idle dimming controls.
+- `desktop/` replaces the battery with root disk usage in Waybar. It hides
+  brightness and power profile controls and puts **System monitor** in the
+  quick actions in place of **Auto dim**.
 
 The active profile is stored in `~/.local/state/rywent_theme/profile` and can
-be changed from Rywent Control Center or with:
+be changed in `Super+R → Settings → Hardware Profile` or with:
 
     ~/.local/bin/rywent-profile.sh --select
 
-The shared config remains in `config/`; only hardware-specific overrides belong
-here.
+Waybar and SwayNC apply the profile when they load. Switching profiles keeps
+your saved layout and idle values. Both profiles offer automatic suspend and
+display off.

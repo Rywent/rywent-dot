@@ -8,6 +8,7 @@
 WAYBAR_DIR="$HOME/.config/waybar"
 USER_WAYBAR_DIR="$HOME/rywent-dot/config/waybar"
 STATE_FILE="$HOME/.local/state/rywent_theme/waybar_current_mode"
+RUNTIME_CONFIG="$HOME/.local/state/rywent_theme/waybar-runtime.json"
 CURRENT_STATE="${RYWENT_WAYBAR_MODE_DEFAULT:-top}"
 WAYBAR_MODES_DEAULT=("top" "neon" "island" "coredge" "full" "minimal" "left")
 
@@ -56,35 +57,87 @@ link_mode() {
     echo "$mode" > "$STATE_FILE"
     CURRENT_STATE="$mode"
 }
-# Start or restart Waybar
+# Keep the selected mode editable. Generate a separate config only when the
+# profile filters modules out of it.
+prepare_waybar() {
+    local temporary
+    local -a filters=()
+
+    if [[ ! -f "$WAYBAR_DIR/config" || ! -f "$WAYBAR_DIR/style.css" ]]; then
+        link_mode "$CURRENT_STATE"
+    fi
+    bar_config="$WAYBAR_DIR/config"
+    [[ "${RYWENT_HAS_BATTERY:-true}" != false ]] || filters+=(--hide battery)
+    if [[ "${RYWENT_HAS_BACKLIGHT:-true}" == false ]]; then
+        filters+=(--hide backlight --hide backlight/slider)
+    fi
+    [[ "${RYWENT_POWER_MANAGEMENT:-true}" != false ]] || filters+=(--hide power-profiles-daemon)
+    (( ${#filters[@]} )) || return 0
+
+    temporary="$(mktemp "$RUNTIME_CONFIG.XXXXXX")" || return 1
+    if ! python3 "$HOME/rywent-dot/bin/rywent-waybar-profile.py" "$bar_config" "${filters[@]}" > "$temporary"; then
+        rm -f -- "$temporary"
+        notify-send 'Waybar' 'Could not apply the hardware profile. Check the active mode config.' || true
+        return 1
+    fi
+    mv -f -- "$temporary" "$RUNTIME_CONFIG" || return 1
+    bar_config="$RUNTIME_CONFIG"
+}
+
+# Dockbar is a separate Waybar process with its own -c argument.
+main_waybar_pids() {
+    local pid
+    local -a arguments
+    while IFS= read -r pid; do
+        mapfile -d '' -t arguments 2>/dev/null < "/proc/$pid/cmdline" || continue
+        case "${arguments[1]:-}" in
+            '') printf '%s\n' "$pid" ;;
+            -c|--config)
+                case "${arguments[2]:-}" in
+                    "$WAYBAR_DIR/config"|"$RUNTIME_CONFIG") printf '%s\n' "$pid" ;;
+                esac
+                ;;
+        esac
+    done < <(pgrep -u "$(id -u)" -x waybar)
+}
+
+start_waybar() {
+    waybar -c "$bar_config" -s "$WAYBAR_DIR/style.css" &
+}
+
 restart_waybar() {
+    prepare_waybar || return 1
     if [[ "$XDG_CURRENT_DESKTOP" == "niri" ]]; then
         if grep -q "1" /tmp/cava_underbar_status 2>/dev/null; then
             $HOME/.local/bin/cava_manager.sh --toggle
         fi
     fi
 
-    if pgrep -fx waybar >/dev/null; then
-        pkill -fx waybar
+    local -a pids
+    mapfile -t pids < <(main_waybar_pids)
+    if (( ${#pids[@]} )); then
+        kill -- "${pids[@]}"
         sleep 0.2
     fi
 
-    waybar &
+    start_waybar
 }
 
 # Toggle Waybar on or off.
 toggle_waybar() {
-    if pgrep -x waybar >/dev/null; then
-        pkill -x waybar
+    local -a pids
+    mapfile -t pids < <(main_waybar_pids)
+    if (( ${#pids[@]} )); then
+        kill -- "${pids[@]}"
     else
-        waybar &
+        prepare_waybar && start_waybar
     fi
 }
 
 # Handle --reload argument.
 if [[ "$1" == "--reload" ]]; then
     restart_waybar
-    exit 0
+    exit $?
 fi
 
 # Handle --toggle argument.
@@ -131,7 +184,7 @@ if [[ ! -f "$WAYBAR_DIR/config" ]] || [[ ! -f "$WAYBAR_DIR/style.css" ]]; then
     link_mode "$CURRENT_STATE"
 fi
 
-# Auto-start Waybar if not running
-if ! pgrep -x waybar >/dev/null; then
-    waybar &
+# Auto-start the main bar even when Dockbar is already running.
+if [[ -z "$(main_waybar_pids)" ]]; then
+    prepare_waybar && start_waybar
 fi

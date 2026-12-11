@@ -4,5 +4,4 @@ fastfetch
 ncdu
 code
 discord
-localsend
 gparted

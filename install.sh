@@ -74,14 +74,46 @@ if [[ "$REPO_DIR" != "$HOME/rywent-dot" ]]; then
     fi
 fi
 
-for name in hypr rofi swaync waybar kitty cava btop fish starship.toml; do
+for name in hypr rofi waybar kitty cava btop fish starship.toml; do
     link_path "$REPO_DIR/config/$name" "$HOME/.config/$name"
+done
+
+# Keep personal values outside the repository. The example is copied only on
+# first install, so an update never overwrites a user's choices.
+RYWENT_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/rywent"
+mkdir -p "$RYWENT_CONFIG_DIR"
+if [[ ! -e "$RYWENT_CONFIG_DIR/settings.conf" ]]; then
+    cp "$REPO_DIR/config/rywent/settings.conf.example" "$RYWENT_CONFIG_DIR/settings.conf"
+    printf 'created %s\n' "$RYWENT_CONFIG_DIR/settings.conf"
+fi
+
+# SwayNC is copied into the local Rywent config namespace. This keeps the
+# user's dashboard and notification layout safe from repository updates.
+RYWENT_SWAYNC_DIR="$RYWENT_CONFIG_DIR/swaync"
+mkdir -p "$RYWENT_SWAYNC_DIR"
+for swaync_file in config.json style.css; do
+    if [[ ! -e "$RYWENT_SWAYNC_DIR/$swaync_file" ]]; then
+        cp "$REPO_DIR/config/swaync/$swaync_file" "$RYWENT_SWAYNC_DIR/$swaync_file"
+        printf 'created %s\n' "$RYWENT_SWAYNC_DIR/$swaync_file"
+    fi
 done
 
 for script in "$REPO_DIR/bin"/*; do
     [[ -f "$script" ]] || continue
     link_path "$script" "$HOME/.local/bin/$(basename -- "$script")"
 done
+
+"$REPO_DIR/bin/rywent-settings.sh" --init
+"$REPO_DIR/bin/rywent-swaync.sh" --init
+
+# SwayNC is D-Bus/systemd activated on current Arch installations. Override
+# its service so it uses the local Rywent config instead of ~/.config/swaync.
+SWAYNC_UNIT_DIR="$HOME/.config/systemd/user/swaync.service.d"
+mkdir -p "$SWAYNC_UNIT_DIR"
+link_path "$REPO_DIR/systemd/user/swaync.service.d/override.conf" \
+    "$SWAYNC_UNIT_DIR/override.conf"
+systemctl --user daemon-reload >/dev/null 2>&1 || true
+systemctl --user restart swaync.service >/dev/null 2>&1 || true
 
 required_commands=(hyprland waybar rofi swaync kitty)
 missing_commands=()

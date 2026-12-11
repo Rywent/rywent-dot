@@ -3,20 +3,19 @@
 Это рабочая карта конфигурации окружения Rywent: где лежат файлы, что именно
 они меняют и куда заглядывать при обычной кастомизации.
 
-## Где находится репозиторий
+## Как читать пути
 
-Основной путь:
+`<user_name>` обозначает имя пользователя Linux. В примерах `~` означает
+`/home/<user_name>` при стандартном расположении домашней папки.
 
-    ~/data/github/repositories/rywent-dot
+`~/rywent-dot` - ссылка на папку, куда клонирован репозиторий. Файлы в
+`~/rywent-dot/config/` - общие настройки проекта.
 
-Для коротких команд создана ссылка:
-
-    ~/rywent-dot -> ~/data/github/repositories/rywent-dot
-
-Репозиторий содержит конфигурацию, скрипты и пользовательские настройки. В
-системе приложения читают активные файлы из ~/.config, а скрипты — из
-~/.local/bin. Скрипт install.sh умеет связать их с репозиторием и перед этим
-сохранить существующие файлы в резервную копию.
+Для личных настроек используйте `/home/<user_name>/.config/rywent/`.
+В этом пути `rywent` - буквальное имя папки приложения. Активные файлы
+Waybar, Hyprland и других приложений в `~/.config/` могут быть ссылками
+на репозиторий. Проверить путь можно командой
+`readlink -f ~/.config/waybar/config`.
 
 ## Структура репозитория
 
@@ -29,17 +28,19 @@
     ├── config/
     │   ├── hypr/                  # Hyprland и Hyprlock
     │   ├── rofi/                  # темы и конфигурация Rofi
-    │   ├── swaync/                # уведомления и control center
+    │   ├── swaync/                # defaults уведомлений и control center
     │   ├── waybar/                # профили Waybar и общие модули
     │   ├── kitty/                 # терминал
     │   ├── cava/                  # визуализатор
     │   ├── btop/                  # мониторинг системы
     │   ├── fish/                  # shell, aliases и abbreviations
     │   ├── starship.toml          # prompt Starship
+    │   ├── rywent/                 # шаблоны пользовательских настроек
     │   ├── hypridle.conf          # пользовательские idle-таймауты
     │   ├── kitty.conf             # дополнительные настройки Kitty
     │   └── dockbar_pin_apps       # закреплённые приложения Dockbar
     ├── bin/                       # скрипты ~/.local/bin
+    ├── systemd/user/              # user-service overrides
     └── wm/
         ├── hyprland-custom.lua   # главная точка пользовательских изменений Hyprland
         ├── niri-custom.kdl        # пользовательский Niri
@@ -68,8 +69,10 @@
 | config/hypr/config/rule.lua | window/layer rules для Rofi, Waybar, SwayNC и приложений |
 | config/hypr/config/keybinding.lua | стандартные бинды |
 | config/hypr/config/environment.lua | Wayland, GTK, Qt, Firefox, Fcitx и Java environment |
-| config/hypr/config/autostart.lua | запуск SwayNC, Waybar, hypridle, applet-ов и wallpaper daemon |
+| config/hypr/config/autostart.lua | запуск Waybar, hypridle, applet-ов и wallpaper daemon |
+| systemd/user/swaync.service.d/override.conf | запуск SwayNC с локальным Rywent-конфигом |
 | config/hypr/hypridle.conf | базовый idle-конфиг, подключает ~/rywent-dot/config/hypridle.conf |
+| config/rywent/settings.conf.example | шаблон персональных таймаутов и power-настроек |
 | config/hypr/hyprlock.conf | основной экран блокировки |
 | config/hypr/hyprlock_tiny.conf | компактный вариант lockscreen |
 | wm/hyprland-custom.lua | пользовательские overrides и собственные правила |
@@ -110,6 +113,7 @@
 | Super+K | lock screen |
 | Super+V | clipboard menu |
 | Super+Tab | общее меню |
+| Shift+Tab | выбор обоев |
 | Super+Y | выбор wallpaper |
 | Super+Shift+Y | выбор video wallpaper |
 | Super+T | Cava manager |
@@ -135,6 +139,26 @@
 Super+R открывает Rywent Control Center с разделами General, Theme и Settings.
 В Settings можно переключить hardware profile, синхронизировать время,
 настроить Dockbar, открыть папку конфигурации и системные приложения.
+
+Внутри Settings появился раздел Power & Idle. Он позволяет менять задержки
+затемнения экрана, блокировки, выключения дисплея и автоматического suspend.
+Автоматический suspend переключается отдельно и может быть полностью отключён.
+
+Персональные значения хранятся вне git:
+
+    ~/.config/rywent/settings.conf
+
+Например:
+
+    RYWENT_IDLE_DIM_TIMEOUT=300
+    RYWENT_IDLE_LOCK_TIMEOUT=600
+    RYWENT_IDLE_DPMS_TIMEOUT=900
+    RYWENT_SUSPEND_ENABLED=0
+    RYWENT_SUSPEND_TIMEOUT=1800
+
+После изменения через меню автоматически пересобирается файл
+`~/.local/state/rywent-dot/hypridle.conf`, а `hypridle` перезапускается.
+Сгенерированный файл редактировать вручную не нужно.
 
 ## Rofi
 
@@ -182,13 +206,30 @@ config/waybar/my-profile/, измени config и style.css, затем доба
 
 ## Уведомления SwayNC
 
-- config/swaync/config.json — размеры, позиция, widgets, quick toggles и команды;
-- config/swaync/style.css — внешний вид уведомлений и control center;
+- config/swaync/config.json — defaults для размеров, widgets и команд;
+- config/swaync/style.css — default-внешний вид уведомлений и control center;
+- ~/.config/rywent/swaync/config.json — активный локальный конфиг пользователя;
+- ~/.config/rywent/swaync/style.css — активный локальный стиль пользователя;
 - Super+N — swaync-client -t -sw.
+
+SwayNC запускается через user-systemd override и `bin/rywent-swaync.sh` с
+локальными файлами из `~/.config/rywent/swaync`, поэтому обновление репозитория
+не перезаписывает изменённый пользователем layout или стиль. Старый
+`~/.config/swaync` больше не используется.
+
+В Control Center сверху показываются `Today's <день недели>`, дата и время до
+секунды. Затем идут календарь и задачи. Клик по дню выбирает дату, кнопка
+`Add task` создаёт задачу, а клик по задаче переключает её выполнение.
+Задачи хранятся в `~/.local/state/rywent-dot/tasks.json` и не попадают в git.
+
+Внизу находится `Check for updates`: он проверяет `origin` и сообщает, есть
+ли новые коммиты. Само обновление выполняется вручную через:
+
+    ./install.sh --update
 
 Перезагрузка после изменений:
 
-    swaync-client --reload-config --reload-css
+    ~/.local/bin/rywent-swaync.sh --reload
 
 Control center использует overlay layer и верхний отступ 0, поэтому он
 перекрывает Waybar.
@@ -197,16 +238,19 @@ Control center использует overlay layer и верхний отступ
 
 Профили находятся в profiles/:
 
-- profiles/laptop/ — батарея, touchpad, power management и laptop-specific rules;
-- profiles/desktop/ — профиль для стационарного компьютера без предположений о батарее.
+- `profiles/laptop/` показывает батарею, яркость, доступные режимы питания
+  и настройки автозатемнения.
+- `profiles/desktop/` показывает занятое место на системном разделе вместо
+  батареи в Waybar. Пункты яркости и режимов питания скрываются. В `Super+N`
+  кнопку `Auto dim` заменяет `System monitor`.
 
-Текущий профиль хранится в ~/.local/state/rywent_theme/profile и меняется из
-Rywent Control Center или командой:
+Текущий профиль хранится в `~/.local/state/rywent_theme/profile` и меняется
+через `Super+R → Settings → Hardware Profile` или командой:
 
     ~/.local/bin/rywent-profile.sh --select
 
-Общие настройки остаются в config/, а аппаратные overrides добавляются только
-в соответствующий профиль.
+Переключение сохраняет пользовательскую разметку и таймауты. Автоматический
+сон и отключение экрана доступны в обоих профилях.
 
 ## Package groups
 
@@ -284,6 +328,13 @@ Fish:
 - rywent-menu.sh — меню общего управления;
 - rywent-menu-theme.sh — темы, обои, Waybar и Dockbar;
 - rywent-menu-settings.sh — системные настройки;
+- rywent-menu-power.sh — таймауты простоя и автоматический suspend;
+- rywent-settings.sh — хранение, проверка и применение пользовательских значений;
+- rywent-swaync.sh — запуск SwayNC с локальным пользовательским конфигом;
+- rywent-dashboard.sh — календарь, задачи и динамическая часть Control Center;
+- rywent-tasks.sh — локальное хранилище задач;
+- rywent-update-check.sh — проверка обновлений GitHub;
+- rywent-player-select.sh — выбор отображаемого MPRIS-плеера;
 - clipboard_menu.sh — clipboard history;
 - record.sh и screenshot.sh — запись и скриншоты;
 - lock.sh и exit.sh — блокировка и выход;
@@ -297,19 +348,24 @@ Fish:
 
 ## Установка и резервная копия
 
+Запускай `./install.sh` от своего обычного пользователя. Установщик берёт
+домашнюю папку из `$HOME`. `rywent` в пути `~/.config/rywent/` — имя папки проекта.
+
 Из корня репозитория:
 
     cd ~/rywent-dot
     ./install.sh
 
-Если репозиторий был клонирован в другое место, запускай install.sh из этого
-клона. Он сам создаст или обновит ссылку ~/rywent-dot на фактическую папку
-репозитория. Для обновления из GitHub:
+**Сохрани клон после установки.** Конфиги и скрипты ссылаются на файлы в нём.
+Если перенесёшь клон, запусти `./install.sh` из нового места, чтобы обновить
+ссылки, включая `~/rywent-dot`. Для обновления из GitHub:
 
     ./install.sh --update
 
-Установщик связывает конфиги с ~/.config и скрипты с ~/.local/bin. Перед
-заменой существующего файла он делает резервную копию в:
+Установщик связывает repository-managed конфиги с ~/.config и скрипты с
+~/.local/bin. Конфиг и стиль SwayNC копируются в ~/.config/rywent/swaync и
+создаются только один раз. Перед заменой управляемого файла установщик делает
+резервную копию в:
 
     ~/.local/state/rywent-dot/backups/<timestamp>/
 
@@ -317,7 +373,7 @@ Fish:
 
     hyprctl reload
     ~/.local/bin/waybar_manager.sh --reload
-    swaync-client --reload-config --reload-css
+    ~/.local/bin/rywent-swaync.sh --reload
 
 ## Как сохранять изменения
 

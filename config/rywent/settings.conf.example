@@ -1,0 +1,20 @@
+# Rywent user settings.
+# This file is copied to ~/.config/rywent/settings.conf on installation.
+# Timeouts are measured in seconds.
+
+# Screen idle actions
+RYWENT_IDLE_DIM_ENABLED=1
+RYWENT_IDLE_DIM_TIMEOUT=300
+RYWENT_IDLE_LOCK_TIMEOUT=600
+RYWENT_IDLE_DPMS_TIMEOUT=900
+RYWENT_IDLE_DPMS_ENABLED=1
+
+# Automatic suspend after idle. Set to 0 to disable it completely.
+RYWENT_SUSPEND_ENABLED=1
+RYWENT_SUSPEND_TIMEOUT=1800
+
+# How often hypridle retries the idle-inhibit condition.
+RYWENT_IDLE_CONDITION_RETRY=30
+
+# Player shown in the SwayNC MPRIS widget: all, spotify, local or browser.
+RYWENT_MPRIS_PLAYER=all

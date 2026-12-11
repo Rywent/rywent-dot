@@ -8,7 +8,6 @@ if [[ $# -eq 0 ]]; then
   Code Editor
   Browser
   Screen Record
-  Local Send
   File Manager
   Quit
 EOF
@@ -21,7 +20,6 @@ case "$chosen" in
     *"Code Editor"*) spawn code ;;
     *"Browser"*) spawn xdg-open https: ;;
     *"Screen Record"*) spawn $HOME/.local/bin/record.sh ;;
-    *"Local Send"*) spawn localsend ;;
     *"File Manager"*) spawn xdg-open $HOME ;;
     *"Quit"*) spawn $HOME/.local/bin/shutdown.sh ;;
 esac

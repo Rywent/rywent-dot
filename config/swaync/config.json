@@ -1,67 +1,90 @@
 {
     "$schema": "/etc/xdg/swaync/configSchema.json",
+    "ignore-gtk-theme": true,
     "positionX": "right",
     "positionY": "top",
     "layer": "overlay",
     "control-center-layer": "overlay",
     "layer-shell": true,
     "layer-shell-cover-screen": true,
-
+    "cssPriority": "user",
     "control-center-margin-top": 0,
-    "control-center-margin-bottom": 20,
-    "control-center-margin-right": 15,
+    "control-center-margin-bottom": 0,
+    "control-center-margin-right": 0,
     "control-center-margin-left": 0,
-
+    "control-center-exclusive-zone": false,
+    "control-center-width": 470,
+    "control-center-height": -1,
     "notification-icon-size": 56,
     "notification-body-image-height": 200,
     "notification-body-image-width": 200,
-
     "timeout": 4,
     "timeout-low": 2,
     "timeout-critical": 0,
-
     "fit-to-screen": true,
-    "control-center-exclusive-zone": false,
-    "control-center-width": 450,
     "notification-window-width": 600,
     "keyboard-shortcuts": true,
+    "notification-grouping": true,
     "image-visibility": "when-available",
     "transition-time": 300,
-
     "hide-on-clear": false,
     "hide-on-action": true,
-
+    "text-empty": "No Notifications",
     "widgets": [
-        "menubar",
-        "buttons-grid",
+        "label#rywent-header",
+        "calendar#rywent-calendar",
+        "label#rywent-tasks",
+        "buttons-grid#rywent-task-actions",
+        "buttons-grid#rywent-task-list",
+        "label#rywent-quick-title",
+        "buttons-grid#rywent-quick",
+        "buttons-grid#rywent-quick-idle",
+        "label#rywent-session-title",
+        "buttons-grid#rywent-session",
+        "label#rywent-power-title",
+        "buttons-grid#rywent-power",
+        "label#rywent-media-title",
+        "mpris",
         "volume",
         "backlight",
-        "mpris",
-        "title",
         "dnd",
-        "notifications"
+        "title",
+        "notifications",
+        "buttons-grid#rywent-maintenance"
     ],
     "widget-config": {
-        "title": {
-            "text": "Notifications",
-            "clear-all-button": true,
-            "button-text": "Clear All"
+        "label#rywent-header": {
+            "text": "Today's Monday 07 Dec, 16:30:23",
+            "max-lines": 1
         },
-        "dnd": {
-            "text": "Do Not Disturb"
+        "calendar#rywent-calendar": {
+            "show-heading": true,
+            "show-day-names": true,
+            "show-week-numbers": false,
+            "show-day-label": false,
+            "show-date-label": false
         },
-        "mpris": {
-            "autohide": true
+        "label#rywent-tasks": {
+            "text": "Tasks for today (0)",
+            "max-lines": 1
         },
-        "volume": {
-            "label": ""
+        "buttons-grid#rywent-task-actions": {
+            "buttons-per-row": 2,
+            "actions": [
+                {"label": "＋ Add task", "type": "normal", "command": "sh -c '$HOME/.local/bin/rywent-dashboard.sh --add-task'"},
+                {"label": "▾ Collapse", "type": "normal", "command": "sh -c '$HOME/.local/bin/rywent-dashboard.sh --toggle-tasks'"}
+            ]
         },
-        "backlight": {
-            "label": "󰖨"
+        "buttons-grid#rywent-task-list": {
+            "buttons-per-row": 1,
+            "actions": []
         },
-        "notifications": {
+        "label#rywent-quick-title": {
+            "text": "Quick actions",
+            "max-lines": 1
         },
-        "buttons-grid": {
+        "buttons-grid#rywent-quick": {
+            "buttons-per-row": 4,
             "actions": [
                 {
                     "label": "󰖩",
@@ -81,87 +104,146 @@
                     "label": "󰖔",
                     "type": "toggle",
                     "active": true,
-                    "command": "$HOME/.local/bin/nightlight_toggle.sh >/dev/null 2>&1",
-                    "update-command": "$HOME/.local/bin/nightlight_toggle.sh --check >/dev/null 2>&1 && echo true || echo false"
+                    "command": "sh -c '$HOME/.local/bin/nightlight_toggle.sh >/dev/null 2>&1'",
+                    "update-command": "sh -c '$HOME/.local/bin/nightlight_toggle.sh --check >/dev/null 2>&1 && echo true || echo false'"
                 },
                 {
                     "label": "󰝟",
                     "type": "toggle",
                     "active": true,
-                    "command": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle >/dev/null 2>&1",
-                    "update-command": "wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q 'MUTED' && echo true || echo false"
+                    "command": "sh -c 'wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle >/dev/null 2>&1'",
+                    "update-command": "sh -c 'wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo true || echo false'"
                 },
                 {
                     "label": "󰒳",
                     "type": "toggle",
                     "active": true,
-                    "command": "$HOME/.local/bin/idle_inhibit.sh --toggle >/dev/null 2>&1",
-                    "update-command": "$HOME/.local/bin/idle_inhibit.sh --check >/dev/null 2>&1 && echo true || echo false"
+                    "command": "sh -c '$HOME/.local/bin/idle_inhibit.sh --toggle >/dev/null 2>&1'",
+                    "update-command": "sh -c '$HOME/.local/bin/idle_inhibit.sh --check >/dev/null 2>&1 && echo true || echo false'"
                 },
                 {
                     "label": "󰝚",
                     "type": "toggle",
                     "active": true,
-                    "command": "$HOME/.local/bin/cava_manager.sh >/dev/null 2>&1",
-                    "update-command": "cat /tmp/cava-layer.pid && echo true || echo false"
+                    "command": "sh -c '$HOME/.local/bin/cava_manager.sh >/dev/null 2>&1'",
+                    "update-command": "sh -c 'test -f /tmp/cava-layer.pid && echo true || echo false'"
                 },
                 {
                     "label": " ",
                     "type": "toggle",
                     "active": true,
-                    "command": "$HOME/.local/bin/random_wallpaper.sh >/dev/null 2>&1",
-                    "update-command": "cat /tmp/random_wallpaper_status | grep -q '1' && echo true || echo false"
+                    "command": "sh -c '$HOME/.local/bin/random_wallpaper.sh >/dev/null 2>&1'",
+                    "update-command": "sh -c 'grep -q 1 /tmp/random_wallpaper_status 2>/dev/null && echo true || echo false'"
                 },
                 {
                     "label": "󱂩",
                     "type": "toggle",
                     "active": true,
-                    "command": "$HOME/.local/bin/dockbar_manager.sh --toggle >/dev/null 2>&1",
-                    "update-command": "cat $HOME/.local/state/rywent_theme/dockbar_manual_state | grep -q '1' && echo true || echo false"
+                    "command": "sh -c '$HOME/.local/bin/dockbar_manager.sh --toggle >/dev/null 2>&1'",
+                    "update-command": "sh -c 'grep -q 1 $HOME/.local/state/rywent_theme/dockbar_manual_state 2>/dev/null && echo true || echo false'"
                 }
             ]
         },
-        "menubar": {
-            "menu#power-buttons": {
-                "label": "󰤆",
-                "position": "left",
-                "actions": [
-                    {
-                        "label": "󰑓   Reboot",
-                        "command": "systemctl reboot"
-                    },
-                    {
-                        "label": "   Lock",
-                        "command": "$HOME/.local/bin/lock.sh"
-                    },
-                    {
-                        "label": "   Exit",
-                        "command": "$HOME/.local/bin/exit.sh"
-                    },
-                    {
-                        "label": "󰤆   Shut down",
-                        "command": "systemctl poweroff"
-                    }
-                ]
-            },
-            "menu#powermode-buttons": {
-                "label": "󱓞",
-                "position": "left",
-                "actions": [
-                    {
-                        "label": "Performance",
-                        "command": "powerprofilesctl set performance"
-                    },
-                    {
-                        "label": "Balanced",
-                        "command": "powerprofilesctl set balanced"
-                    },
-                    {
-                        "label": "Power-saver",
-                        "command": "powerprofilesctl set power-saver"
-                    }
-                ]
-            }
+        "buttons-grid#rywent-quick-idle": {
+            "buttons-per-row": 3,
+            "actions": [
+                {
+                    "label": "Auto sleep",
+                    "type": "toggle",
+                    "active": true,
+                    "command": "sh -c '$HOME/.local/bin/rywent-settings.sh --set-idle-switch suspend \"$SWAYNC_TOGGLE_STATE\"'",
+                    "update-command": "sh -c '$HOME/.local/bin/rywent-settings.sh --idle-switch-state suspend'"
+                },
+                {
+                    "label": "Auto dim",
+                    "type": "toggle",
+                    "active": true,
+                    "command": "sh -c '$HOME/.local/bin/rywent-settings.sh --set-idle-switch dim \"$SWAYNC_TOGGLE_STATE\"'",
+                    "update-command": "sh -c '$HOME/.local/bin/rywent-settings.sh --idle-switch-state dim'"
+                },
+                {
+                    "label": "Auto screen off",
+                    "type": "toggle",
+                    "active": true,
+                    "command": "sh -c '$HOME/.local/bin/rywent-settings.sh --set-idle-switch display \"$SWAYNC_TOGGLE_STATE\"'",
+                    "update-command": "sh -c '$HOME/.local/bin/rywent-settings.sh --idle-switch-state display'"
+                }
+            ]
+        },
+        "label#rywent-session-title": {
+            "text": "Session",
+            "max-lines": 1
+        },
+        "buttons-grid#rywent-session": {
+            "buttons-per-row": 2,
+            "actions": [
+                {"label": "󰌪 Lock screen", "type": "normal", "command": "sh -c '$HOME/.local/bin/lock.sh'"},
+                {"label": "󰐥 Log out…", "type": "normal", "command": "sh -c '$HOME/.local/bin/exit.sh'"}
+            ]
+        },
+        "label#rywent-power-title": {
+            "text": "Power profiles",
+            "max-lines": 1
+        },
+        "buttons-grid#rywent-power": {
+            "buttons-per-row": 3,
+            "actions": [
+                {
+                    "label": "󱓞 Performance",
+                    "type": "toggle",
+                    "active": false,
+                    "command": "sh -c '$HOME/.local/bin/rywent-dashboard.sh --set-power-profile performance'",
+                    "update-command": "sh -c '$HOME/.local/bin/rywent-dashboard.sh --power-profile-is performance'"
+                },
+                {
+                    "label": "󰾅 Balanced",
+                    "type": "toggle",
+                    "active": false,
+                    "command": "sh -c '$HOME/.local/bin/rywent-dashboard.sh --set-power-profile balanced'",
+                    "update-command": "sh -c '$HOME/.local/bin/rywent-dashboard.sh --power-profile-is balanced'"
+                },
+                {
+                    "label": "󰾆 Power saver",
+                    "type": "toggle",
+                    "active": false,
+                    "command": "sh -c '$HOME/.local/bin/rywent-dashboard.sh --set-power-profile power-saver'",
+                    "update-command": "sh -c '$HOME/.local/bin/rywent-dashboard.sh --power-profile-is power-saver'"
+                }
+            ]
+        },
+        "label#rywent-media-title": {
+            "text": "Media & display",
+            "max-lines": 1
+        },
+        "mpris": {
+            "autohide": true,
+            "show-album-art": "when-available",
+            "loop-carousel": false,
+            "blacklist": []
+        },
+        "volume": {
+            "label": ""
+        },
+        "backlight": {
+            "label": "󰖨"
+        },
+        "dnd": {
+            "text": "Do Not Disturb"
+        },
+        "title": {
+            "text": "Notifications",
+            "clear-all-button": true,
+            "button-text": "Clear All"
+        },
+        "notifications": {
+            "vexpand": true
+        },
+        "buttons-grid#rywent-maintenance": {
+            "buttons-per-row": 2,
+            "actions": [
+                {"label": "󰚰 Check for updates", "type": "normal", "command": "sh -c '$HOME/.local/bin/rywent-update-check.sh'"},
+                {"label": "󰒓 Rywent settings", "type": "normal", "command": "sh -c '$HOME/.local/bin/rywent-menu.sh'"}
+            ]
         }
     }
 }
